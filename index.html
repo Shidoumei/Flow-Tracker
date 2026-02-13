@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow Tracker - Past Paper Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    :root {
+      --bg-main: #F8FAFC;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #F1F5F9;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border-main: #E2E8F0;
+      --hover-bg: #F8FAFC;
+      --accent: #3B82F6;
+      --accent-text: #ffffff;
+    }
+
+    /* VOID THEME */
+    .theme-void {
+      --bg-main: #020617;
+      --bg-surface: #0f172a;
+      --bg-card: #0f172a;
+      --bg-input: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-main: #1e293b;
+      --hover-bg: #1e293b;
+      --accent: #38bdf8;
+      --accent-text: #020617;
+    }
+
+    /* SHRINE THEME */
+    .theme-shrine {
+      --bg-main: #0d0404;
+      --bg-surface: #1e1111;
+      --bg-card: #1e293b; /* Screenshot uses dark navy/navy-slate for card */
+      --bg-input: #2d1a1a;
+      --text-main: #fee2e2;
+      --text-muted: #991b1b;
+      --border-main: #381a1a;
+      --hover-bg: #2d1a1a;
+      --accent: #b91c1c;
+      --accent-text: #ffffff;
+    }
+
+    /* GOLD THEME */
+    .theme-gold {
+      --bg-main: #000000;
+      --bg-surface: #0a0a0b;
+      --bg-card: #0a0a0b;
+      --bg-input: #161616;
+      --text-main: #f8f8f8;
+      --text-muted: #4b5563;
+      --border-main: #1a1a1a;
+      --hover-bg: #161616;
+      --accent: #D4AF37;
+      --accent-text: #000000;
+    }
+
+    body { 
+      font-family: 'Inter', sans-serif; 
+      transition: background-color 0.4s ease, color 0.3s ease; 
+      background-color: var(--bg-main) !important;
+      color: var(--text-main) !important;
+    }
+    
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .theme-void ::-webkit-scrollbar-thumb, .theme-shrine ::-webkit-scrollbar-thumb, .theme-gold ::-webkit-scrollbar-thumb { background: #333; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Component Overrides for Themes */
+    aside, header, .bg-white {
+      background-color: var(--bg-surface) !important;
+      border-color: var(--border-main) !important;
+    }
+    
+    /* Specific Card Fixes to prevent white flash on hover */
+    .theme-void .hover\:bg-white:hover, .theme-shrine .hover\:bg-white:hover, .theme-gold .hover\:bg-white:hover,
+    .theme-void .hover\:bg-slate-50:hover, .theme-shrine .hover\:bg-slate-50:hover, .theme-gold .hover\:bg-slate-50:hover,
+    .theme-void .hover\:bg-slate-100:hover, .theme-shrine .hover\:bg-slate-100:hover, .theme-gold .hover\:bg-slate-100:hover {
+      background-color: var(--hover-bg) !important;
+    }
+
+    .bg-slate-50, .bg-\[#F8FAFC\] {
+      background-color: var(--bg-main) !important;
+    }
+
+    .border-slate-100, .border-slate-200 {
+      border-color: var(--border-main) !important;
+    }
+
+    .text-slate-800, .text-slate-900 {
+      color: var(--text-main) !important;
+    }
+
+    .text-slate-400, .text-slate-500 {
+      color: var(--text-muted) !important;
+    }
+
+    input, select, textarea {
+      background-color: var(--bg-input) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-main) !important;
+    }
+
+    .bg-blue-600 {
+      background-color: var(--accent) !important;
+      color: var(--accent-text) !important;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            black: '#000000',
+            gold: { DEFAULT: '#D4AF37', dark: '#996515', light: '#EEDC82' }
+          }
+        }
+      }
+    }
+  </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
